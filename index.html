@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grant Unuas - Web Designer &amp; Developer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4b2bee",
+              "background-light": "#f6f6f8",
+              "background-dark": "#131022",
+            },
+            fontFamily: {
+              "display": ["Work Sans", "Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        .mobile-menu {
+          transform: translateX(100%);
+          transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.open {
+          transform: translateX(0);
+        }
+        .fade-in {
+          animation: fadeIn 1s ease-in;
+        }
+        .fade-in-delay {
+          animation: fadeIn 1s ease-in 0.5s both;
+        }
+        .bounce-in {
+          animation: bounceIn 1s ease-out;
+        }
+        .typewriter {
+          overflow: hidden;
+          border-right: 3px solid #4b2bee;
+          animation: typing 3s steps(50, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+          from { width: 0 }
+          to { width: 100% }
+        }
+        @keyframes blink-caret {
+          from, to { border-color: transparent }
+          50% { border-color: #4b2bee }
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounceIn {
+          0% { transform: scale(0.3); opacity: 0; }
+          50% { transform: scale(1.05); }
+          70% { transform: scale(0.9); }
+          100% { transform: scale(1); opacity: 1; }
+        }
+        .scroll-animate {
+          opacity: 0;
+          transform: translateY(30px);
+          transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .scroll-animate.visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .stagger-animate {
+          opacity: 0;
+          transform: translateY(50px) scale(0.9);
+          transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .stagger-animate.visible {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        .morph-animate {
+          opacity: 0;
+          transform: perspective(1000px) rotateX(45deg) translateY(30px);
+          transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .morph-animate.visible {
+          opacity: 1;
+          transform: perspective(1000px) rotateX(0deg) translateY(0);
+        }
+        .slide-rotate {
+          opacity: 0;
+          transform: translateX(-100px) rotate(-10deg);
+          transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .slide-rotate.visible {
+          opacity: 1;
+          transform: translateX(0) rotate(0deg);
+        }
+        .elastic-bounce {
+          opacity: 0;
+          transform: scale(0.3) rotate(180deg);
+          transition: all 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .elastic-bounce.visible {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#121118] dark:text-white">
+<div class="relative w-full flex flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar Section -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between whitespace-nowrap bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-solid border-slate-200/80 dark:border-slate-800/80 px-4 sm:px-10 py-3 w-full transition-all duration-300">
+<div class="flex items-center gap-4">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Grant Unuas</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#about">About</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#services">Services</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#portfolio">Portfolio</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#contact">Contact</a>
+</div>
+<a class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]" href="#contact">
+<span class="truncate">Hire Me</span>
+</a>
+</div>
+<button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-[#121118] dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Mobile Navigation Menu -->
+<div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-80 bg-white dark:bg-slate-900 shadow-xl z-50 md:hidden">
+<div class="flex items-center justify-between p-4 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-lg font-bold">Menu</h3>
+<button id="close-menu-btn" class="p-2 rounded-md">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col p-4 space-y-4">
+<a class="text-lg font-medium py-3 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#about" onclick="closeMenu()">About</a>
+<a class="text-lg font-medium py-3 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#services" onclick="closeMenu()">Services</a>
+<a class="text-lg font-medium py-3 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#portfolio" onclick="closeMenu()">Portfolio</a>
+<a class="text-lg font-medium py-3 px-4 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#contact" onclick="closeMenu()">Contact</a>
+<a class="bg-primary text-white font-bold py-3 px-4 rounded-lg text-center mt-4" href="#contact" onclick="closeMenu()">Hire Me</a>
+</nav>
+</div>
+<!-- Mobile Menu Overlay -->
+<div id="menu-overlay" class="fixed inset-0 bg-black/50 z-40 md:hidden opacity-0 pointer-events-none transition-opacity duration-300"></div>
+</header>
+<main class="flex flex-col items-center pt-16">
+<div class="layout-content-container flex flex-col max-w-5xl flex-1 w-full px-4 sm:px-6 lg:px-8">
+<!-- Hero Section -->
+<section class="py-16 sm:py-20 md:py-32" id="home">
+<div class="@container">
+<div class="flex flex-col gap-10 @[864px]:flex-row-reverse @[864px]:items-center">
+<div class="flex-1 w-full bounce-in">
+<img class="w-full h-full object-cover aspect-square rounded-full" src="images/hero-image.jpg" alt="Grant Unuas profile photo"/>
+</div>
+<div class="flex flex-1 flex-col gap-6 @[864px]:justify-center">
+<div class="flex flex-col gap-2 text-left">
+<h1 class="text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] fade-in">Hi, I’m Grant Unuas — Web Designer &amp; Web Developer</h1>
+<h2 class="text-sm font-normal leading-normal @[480px]:text-base @[480px]:font-normal @[480px]:leading-normal text-slate-600 dark:text-slate-400 fade-in-delay">I create clean, modern, and professional websites that help brands grow online.</h2>
+</div>
+<div class="flex-wrap gap-3 flex">
+<a class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 @[480px]:h-12 @[480px]:px-5 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] @[480px]:text-base @[480px]:font-bold @[480px]:leading-normal @[480px]:tracking-[0.015em]" href="#portfolio">
+<span class="truncate">View My Work</span>
+</a>
+<a class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 @[480px]:h-12 @[480px]:px-5 bg-slate-200 dark:bg-slate-800 text-[#121118] dark:text-white text-sm font-bold leading-normal tracking-[0.015em] @[480px]:text-base @[480px]:font-bold @[480px]:leading-normal @[480px]:tracking-[0.015em]" href="images/CV-image.jpg" download="Grant_Unuas_CV.jpg">
+<span class="truncate">Download CV</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-16 sm:py-24 slide-rotate" id="about">
+<div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+<div class="w-full max-w-sm lg:max-w-none lg:w-2/5">
+<img class="rounded-xl object-cover w-full h-auto aspect-[4/5]" data-alt="A professional headshot of Grant Unuas smiling" src="images/about-image.jpg"/>
+</div>
+<div class="flex-1">
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">About Me</h2>
+<p class="text-base font-normal leading-normal pb-3 pt-1 text-slate-600 dark:text-slate-400">I’m Grant Unuas, a passionate Web Designer &amp; Web Developer who creates high-quality, modern, and user-focused websites. I specialize in building clean interfaces, responsive layouts, and visually consistent digital experiences.</p>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 pt-4 pb-8">
+<div class="flex flex-1 gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 items-center">
+<span class="material-symbols-outlined text-primary">design_services</span>
+<h3 class="text-base font-bold leading-tight">Web Design</h3>
+</div>
+<div class="flex flex-1 gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 items-center">
+<span class="material-symbols-outlined text-primary">code</span>
+<h3 class="text-base font-bold leading-tight">Web Development</h3>
+</div>
+<div class="flex flex-1 gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 items-center">
+<span class="material-symbols-outlined text-primary">draw</span>
+<h3 class="text-base font-bold leading-tight">UI/UX</h3>
+</div>
+<div class="flex flex-1 gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 items-center">
+<span class="material-symbols-outlined text-primary">view_quilt</span>
+<h3 class="text-base font-bold leading-tight">WordPress</h3>
+</div>
+<div class="flex flex-1 gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 items-center">
+<span class="material-symbols-outlined text-primary">devices</span>
+<h3 class="text-base font-bold leading-tight">Responsive Design</h3>
+</div>
+<div class="flex flex-1 gap-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/50 p-4 items-center">
+<span class="material-symbols-outlined text-primary">palette</span>
+<h3 class="text-base font-bold leading-tight">Branding</h3>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+<div>
+<p class="text-3xl font-bold text-primary">30+</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">Completed Projects</p>
+</div>
+<div>
+<p class="text-3xl font-bold text-primary">10+</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">Happy Clients</p>
+</div>
+<div>
+<p class="text-3xl font-bold text-primary">5+</p>
+<p class="text-sm text-slate-600 dark:text-slate-400">Years Experience</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-16 sm:py-24 text-center morph-animate" id="services">
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">My Services</h2>
+<p class="max-w-2xl mx-auto text-base font-normal leading-normal pb-8 text-slate-600 dark:text-slate-400">I offer a range of services to bring your digital vision to life, from initial concept to final deployment.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+<div class="bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all stagger-animate">
+<span class="material-symbols-outlined text-3xl text-primary mb-4">design_services</span>
+<h3 class="text-lg font-bold mb-2">Web Design</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400">Crafting beautiful and intuitive user interfaces that are both modern and user-friendly.</p>
+</div>
+<div class="bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all stagger-animate">
+<span class="material-symbols-outlined text-3xl text-primary mb-4">code</span>
+<h3 class="text-lg font-bold mb-2">Web Development</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400">Building robust, scalable, and high-performance websites from the ground up.</p>
+</div>
+<div class="bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all stagger-animate">
+<span class="material-symbols-outlined text-3xl text-primary mb-4">draw</span>
+<h3 class="text-lg font-bold mb-2">UI/UX Design</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400">Focusing on user experience to create seamless and engaging digital products.</p>
+</div>
+<div class="bg-white dark:bg-slate-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all stagger-animate">
+<span class="material-symbols-outlined text-3xl text-primary mb-4">view_quilt</span>
+<h3 class="text-lg font-bold mb-2">WordPress Development</h3>
+<p class="text-sm text-slate-600 dark:text-slate-400">Developing custom themes and plugins for the world's most popular CMS.</p>
+</div>
+</div>
+</section>
+<!-- Portfolio Section -->
+<section class="py-16 sm:py-24 text-center elastic-bounce" id="portfolio">
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">My Portfolio</h2>
+<p class="max-w-2xl mx-auto text-base font-normal leading-normal pb-8 text-slate-600 dark:text-slate-400">A selection of my recent projects. Explore the case studies to see my process and the results.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+<div class="group relative overflow-hidden rounded-xl aspect-[4/3]">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="LV Glamour website project" src="images/lv-glamour-image.jpg"/>
+<div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-lg sm:text-xl font-bold text-white text-center">LV Glamour</h3>
+<p class="text-xs sm:text-sm text-slate-200 mb-3 sm:mb-4 text-center">Web Design &amp; Development</p>
+<a href="https://lv-glamour6.vercel.app/" target="_blank" class="bg-primary text-white text-xs sm:text-sm font-bold py-2 px-3 sm:px-4 rounded-lg">View Project</a>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl aspect-[4/3]">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="KB Glams website project" src="images/kb-glams-image.jpg"/>
+<div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-lg sm:text-xl font-bold text-white text-center">KB Glams</h3>
+<p class="text-xs sm:text-sm text-slate-200 mb-3 sm:mb-4 text-center">Web Design &amp; Development</p>
+<a href="https://kb-glams.vercel.app/" target="_blank" class="bg-primary text-white text-xs sm:text-sm font-bold py-2 px-3 sm:px-4 rounded-lg">View Project</a>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl aspect-[4/3]">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="Sparkle Clean website project" src="images/sparkle-clean-image.jpg"/>
+<div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-lg sm:text-xl font-bold text-white text-center">Sparkle Clean</h3>
+<p class="text-xs sm:text-sm text-slate-200 mb-3 sm:mb-4 text-center">Web Design &amp; Development</p>
+<a href="https://sparkle-clean-phi.vercel.app/" target="_blank" class="bg-primary text-white text-xs sm:text-sm font-bold py-2 px-3 sm:px-4 rounded-lg">View Project</a>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-xl aspect-[4/3]">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="Oxford Heritage website project" src="images/oxford-heritage-image.jpeg"/>
+<div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<h3 class="text-lg sm:text-xl font-bold text-white text-center">Oxford Heritage</h3>
+<p class="text-xs sm:text-sm text-slate-200 mb-3 sm:mb-4 text-center">Web Design &amp; Development</p>
+<a href="https://oxford-heritage2.vercel.app/" target="_blank" class="bg-primary text-white text-xs sm:text-sm font-bold py-2 px-3 sm:px-4 rounded-lg">View Project</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-16 sm:py-24" id="contact">
+<div class="bg-white dark:bg-slate-900/50 p-8 sm:p-12 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="text-center">
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">Let’s Work Together</h2>
+<p class="max-w-2xl mx-auto text-base font-normal leading-normal pb-8 text-slate-600 dark:text-slate-400">I’m available for freelance projects, collaborations, and full website builds. Let’s discuss your ideas.</p>
+</div>
+<form id="contact-form" class="flex flex-col gap-4 max-w-xl mx-auto" action="https://formspree.io/f/xzzwnvva" method="POST">
+<input class="w-full px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark border border-slate-300 dark:border-slate-700 focus:ring-primary focus:border-primary" placeholder="Your Name" type="text" name="name" required/>
+<input class="w-full px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark border border-slate-300 dark:border-slate-700 focus:ring-primary focus:border-primary" placeholder="Your Email" type="email" name="email" required/>
+<textarea class="w-full px-4 py-2 rounded-lg bg-background-light dark:bg-background-dark border border-slate-300 dark:border-slate-700 focus:ring-primary focus:border-primary" placeholder="Your Message" rows="5" name="message" required></textarea>
+<button class="w-full bg-primary text-white font-bold py-3 px-4 rounded-lg hover:bg-opacity-90 transition-colors" type="submit">Submit</button>
+</form>
+<!-- Success Popup -->
+<div id="success-popup" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 max-w-md mx-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-4xl text-green-500 mb-4">check_circle</span>
+<h3 class="text-xl font-bold mb-2">Message Sent!</h3>
+<p class="text-slate-600 dark:text-slate-400 mb-4">Thank you for your message. I'll get back to you soon!</p>
+<button id="close-popup" class="bg-primary text-white font-bold py-2 px-4 rounded-lg">Close</button>
+</div>
+</div>
+</div>
+<div class="text-center mt-8">
+<p class="text-slate-600 dark:text-slate-400">or email me directly at</p>
+<a class="font-bold text-primary hover:underline" href="mailto:grantunuas@gmail.com">grantunuas@gmail.com</a>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-solid border-slate-200/80 dark:border-slate-800/80 mt-16">
+<div class="max-w-5xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500 dark:text-slate-400">
+<p>© 2025 Grant Unuas. All Rights Reserved.</p>
+</div>
+</footer>
+</div>
+</div>
+<script>
+// Mobile menu functionality
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const closeMenuBtn = document.getElementById('close-menu-btn');
+const menuOverlay = document.getElementById('menu-overlay');
+
+function openMenu() {
+  mobileMenu.classList.add('open');
+  menuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+  menuOverlay.classList.add('opacity-100');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  menuOverlay.classList.add('opacity-0', 'pointer-events-none');
+  menuOverlay.classList.remove('opacity-100');
+  document.body.style.overflow = '';
+}
+
+mobileMenuBtn.addEventListener('click', openMenu);
+closeMenuBtn.addEventListener('click', closeMenu);
+menuOverlay.addEventListener('click', closeMenu);
+
+// Close menu on escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeMenu();
+  }
+});
+
+// Close menu on browser back button
+window.addEventListener('popstate', closeMenu);
+
+// Close menu when clicking anywhere on the page
+document.addEventListener('click', (e) => {
+  if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+    closeMenu();
+  }
+});
+
+// Smooth scrolling for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  });
+});
+
+// Contact form submission
+const contactForm = document.getElementById('contact-form');
+const successPopup = document.getElementById('success-popup');
+const closePopup = document.getElementById('close-popup');
+
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const formData = new FormData(contactForm);
+  
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+    
+    if (response.ok) {
+      successPopup.classList.remove('opacity-0', 'pointer-events-none');
+      successPopup.classList.add('opacity-100');
+      contactForm.reset();
+    }
+  } catch (error) {
+    console.error('Error:', error);
+  }
+});
+
+closePopup.addEventListener('click', () => {
+  successPopup.classList.add('opacity-0', 'pointer-events-none');
+  successPopup.classList.remove('opacity-100');
+});
+
+successPopup.addEventListener('click', (e) => {
+  if (e.target === successPopup) {
+    successPopup.classList.add('opacity-0', 'pointer-events-none');
+    successPopup.classList.remove('opacity-100');
+  }
+});
+
+// Modern 2025 scroll animations
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      
+      // Stagger animation for child elements
+      const staggerElements = entry.target.querySelectorAll('.stagger-animate');
+      staggerElements.forEach((el, index) => {
+        setTimeout(() => {
+          el.classList.add('visible');
+        }, index * 150);
+      });
+    }
+  });
+}, observerOptions);
+
+// Observe all animation classes
+const animationClasses = ['.scroll-animate', '.stagger-animate', '.morph-animate', '.slide-rotate', '.elastic-bounce'];
+animationClasses.forEach(className => {
+  document.querySelectorAll(className).forEach(el => {
+    observer.observe(el);
+  });
+});
+</script>
+</body></html>
